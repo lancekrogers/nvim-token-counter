@@ -173,7 +173,7 @@ function M.trigger_count(bufnr)
   end
 
   local filepath = vim.api.nvim_buf_get_name(bufnr)
-  if filepath == "" then
+  if filepath == "" or vim.fn.isdirectory(filepath) == 1 then
     return
   end
 
